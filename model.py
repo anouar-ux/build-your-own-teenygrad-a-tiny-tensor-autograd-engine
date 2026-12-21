@@ -23,6 +23,7 @@ def argsort(values):
 
 # Step 3 - make_op_enums
 def make_op_enums():
+    import enum
     # TODO: create four enum classes naming every supported operation kind
     
     A,B=list(('NEG', 'RELU', 'LOG', 'EXP', 'SQRT', 'SIGMOID')),list(('ADD', 'SUB', 'MUL', 'DIV', 'CMPLT', 'MAX'))
@@ -65,8 +66,31 @@ def rand(shape, seed=None):
     
     return LazyBuffer(arr)
 
-# Step 7 - lazybuffer_unary_e (not yet solved)
-# TODO: implement
+# Step 7 - lazybuffer_unary_e
+def e(self, op):
+    # TODO: apply a unary elementwise op (NEG, RELU, LOG, EXP, SQRT, SIGMOID)
+    name = op.name
+    x = self._np
+
+    if name == 'NEG':
+        arr = -x
+    elif name == 'RELU':
+        arr = np.maximum(0,x)
+    elif name == 'LOG':
+        arr = np.log(x)
+    elif name == 'EXP':
+        arr = np.exp(x)
+    elif name == 'SQRT':
+        arr = np.sqrt(x)
+    elif name == 'SIGMOID':
+        arr =  1.0 / (1.0 + np.exp(-x))
+    else:
+        raise ValueError
+
+    return LazyBuffer(arr)
+
+
+LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e (not yet solved)
 # TODO: implement
