@@ -158,8 +158,17 @@ class Function:
         if self.requires_grad:
             self.parents = tensors
 
-# Step 14 - function_forward_backward_stubs (not yet solved)
-# TODO: implement
+# Step 14 - function_forward_backward_stubs
+def function_forward_backward_stubs():
+    # TODO: attach forward and backward stubs to Function that raise NotImplementedError
+    def forward(self, *args, **kwargs):
+        raise NotImplementedError
+    def backward(self, *args, **kwargs):
+        raise NotImplementedError
+    Function.forward = forward
+    Function.backward = backward
+    
+    return Function
 
 # Step 15 - apply (not yet solved)
 # TODO: implement
@@ -170,8 +179,18 @@ class Function:
 # Step 17 - Relu (not yet solved)
 # TODO: implement
 
-# Step 18 - Log (not yet solved)
-# TODO: implement
+# Step 18 - Log
+class Log(Function):
+    def forward(self, x):
+        # TODO: return the natural log of x and save x for backward
+        self.x = x
+        return x.e(UnaryOps.LOG)
+
+    def backward(self, grad_output):
+        # TODO: return the gradient of log with respect to its input
+        if self.x == 0:
+            raise ValueError
+        return grad_output/self.x
 
 # Step 19 - Exp (not yet solved)
 # TODO: implement
